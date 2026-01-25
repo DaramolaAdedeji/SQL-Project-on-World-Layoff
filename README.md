@@ -1,5 +1,5 @@
-📊 Global Layoffs Data Cleaning & Analysis (SQL Project)
-📌 Project Overview
+ -- Global Layoffs Data Cleaning & Analysis (SQL Project)
+
 
 This project focuses on cleaning, standardizing, and preparing a global layoffs finance dataset using SQL, originally sourced from Excel and converted to CSV before ingestion into a relational database.
 
@@ -7,7 +7,7 @@ The goal of the project is to demonstrate real-world data cleaning techniques, u
 
 This project mirrors how messy, real corporate data is handled in professional analytics environments.
 
-📂 Dataset Description
+-- Dataset Description
 
 The dataset captures global layoff events across companies and industries, including:
 
@@ -29,15 +29,30 @@ Country
 
 Funds raised (in millions)
 
-📌 Original format: Excel
-📌 Converted to: CSV
-📌 Analyzed using: SQL
+ Original format: Excel
+  -- Converted to: CSV
+  -- Analyzed using: SQL
 
-🧹 Data Cleaning Process (Step-by-Step)
+ 🧠 Skills Demonstrated;
 
-The cleaning process followed a structured, production-style workflow:
+SQL data cleaning & transformation
 
-1. Data Staging
+Window functions (ROW_NUMBER)
+
+Data standardization & normalization
+
+Handling missing and inconsistent data
+
+Finance-oriented analytical thinking
+
+Production-style data workflow design
+
+
+-- Data Cleaning Process (Step-by-Step)
+
+The cleaning process followed a structured, production-style workflow;
+
+1. Data Staging-
 
 To preserve the raw dataset and ensure data integrity:
 
@@ -45,9 +60,9 @@ A staging table was created from the original layoffs table.
 
 All cleaning operations were performed on the staging tables only.
 
-This mirrors best practices used in enterprise data pipelines.
+This practise is best used in enterprise data pipelines.
 
-2. Duplicate Detection & Removal
+2. Duplicate Detection & Removal-
 
 Duplicates were identified using window functions:
 
@@ -69,28 +84,28 @@ Funding details
 
 Records with row_num > 1 were flagged as duplicates.
 
-A secondary staging table was created to safely remove duplicate records while preserving one canonical entry per event.
+A Secondary Staging table was used to clean the data safely, keeping only one correct record for each event.
 
 ✅ Outcome:
 All duplicate layoff records were removed without impacting valid observations.
 
-3. Data Standardization
+3. Data Standardization-
 
 Several inconsistencies were corrected to ensure analytical accuracy:
 
-Company Names
+(Company Names)
 
 Leading and trailing whitespaces were removed using TRIM().
 
-Industry Labels
+(Industry Labels)
 
 Industry values were standardized (e.g., all crypto-related entries unified under "crypto").
 
 Blank industry values were converted to NULL.
 
-Country Names
+(Country Names)
 
-Trailing punctuation (e.g., "United States.") was removed.
+Trailing punctuation (e.g "United States.") was removed.
 
 Country names were normalized for consistent grouping and filtering.
 
@@ -98,13 +113,13 @@ Date Formatting
 
 Date values stored as text were converted using STR_TO_DATE().
 
-The column was altered to a proper DATE data type to support time-series analysis.
+The column was altered to a proper DATE data type to support time-series analysis which could helpful in future analysis.
 
 4. Handling Missing Values
 
 To resolve incomplete records:
 
-Rows where both total_laid_off and percentage_laid_off were missing were removed, as they provided no analytical value.
+Rows where both *total_laid_off* and *percentage_laid_off* were missing were removed, as they provided no analytical value meaning there was no way that data would be useful in our analysis.
 
 Missing industry values were intelligently populated by:
 
@@ -180,21 +195,6 @@ Finance-oriented analytical thinking
 
 Production-style data workflow design
 
-🚀 Next Steps
-
-Potential extensions of this project include:
-
-Exploratory Data Analysis (EDA)
-
-Layoff trends over time
-
-Industry-level risk analysis
-
-Country-by-country workforce impact
-
-Integration with visualization tools (Power BI / Tableau)
-
-Predictive analysis using Python or AI-assisted analytics
 
 📌 Author: Daramola Adedeji 
 
